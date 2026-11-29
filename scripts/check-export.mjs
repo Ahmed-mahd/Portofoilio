@@ -1,0 +1,90 @@
+// Checks the built site in out/. Run `npm run build` first.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+
+const load = (name) => import(`../src/content/${name}.ts`);
+const [routes, publications, conferences, theses, teaching, awards, community, career, site] = await Promise.all(
+  ["routes", "publications", "conferences", "theses", "teaching", "awards", "community", "career", "site"].map(load),
+);
+
+const LANGS = ["ar", "en"];
+const fileFor = (page, lang) => {
+  const path = routes.pathFor(page, lang);
+  return path === "/" ? "out/index.html" : `out${path}.html`;
+};
+
+/** Rendered markup only: scripts carry a second copy of the data. */
+const read = (file) => {
+  assert.ok(existsSync(file), `${file} was not built`);
+  return readFileSync(file, "utf8").replace(/<script\b[\s\S]*?<\/script>/g, "");
+};
+const decode = (html) =>
+  html
+    .replace(/<!-- -->/g, "")
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+const contains = (page, lang, texts) => {
+  const html = decode(read(fileFor(page, lang)));
+  for (const text of texts) assert.ok(html.includes(text), `${page} (${lang}) is missing: ${text}`);
+};
+const translated = (entries, lang) =>
+  entries.flatMap((e) => [e.title[lang], e.place?.[lang], e.note?.[lang], ...(e.points ?? []).map((p) => p[lang])].filter(Boolean));
+
+test("all 14 pages and the 404 page are built with the right language and direction", () => {
+  for (const page of routes.PAGE_KEYS) {
+    assert.match(read(fileFor(page, "ar")), /<html[^>]*lang="ar"[^>]*dir="rtl"/, page);
+    assert.match(read(fileFor(page, "en")), /<html[^>]*lang="en"[^>]*dir="ltr"/, page);
+  }
+  const notFound = decode(read("out/404.html"));
+  assert.ok(notFound.includes("الصفحة غير موجودة") && notFound.includes("Page not found"));
+});
+
+test("every research item is on the research pages, marked as English", () => {
+  const titles = [...publications.publications, ...conferences.conferences, ...theses.supervisedTheses].map((i) => i.title);
+  for (const lang of LANGS) {
+    contains("research", lang, titles);
+    contains("research", lang, career.degrees.flatMap((d) => (d.thesis ? [d.thesis] : [])));
+    const html = decode(read(fileFor("research", lang)));
+    for (const title of titles) {
+      const at = html.indexOf(title);
+      const openingTag = html.slice(html.lastIndexOf("<", at), at);
+      assert.ok(openingTag.includes('lang="en"') && openingTag.includes('dir="ltr"'), `not marked English: ${title}`);
+    }
+  }
+});
+
+test("every list item reaches its page in both languages", () => {
+  for (const lang of LANGS) {
+    contains("career", lang, translated([...career.certifications, ...career.appointments, ...career.leadership, ...career.assignments, ...career.degrees], lang));
+    contains("teaching", lang, translated([...teaching.coursesDirected, ...teaching.regionalTraining, ...teaching.fellowships, ...teaching.coursesAttended], lang));
+    contains("awards", lang, translated([...awards.honoraryAwards, ...awards.otherHonors, ...awards.memberships], lang));
+    contains("community", lang, translated(community.activities, lang));
+  }
+});
+
+test("no placeholders or removed content are visible", () => {
+  for (const page of routes.PAGE_KEYS) {
+    for (const lang of LANGS) {
+      assert.doesNotMatch(read(fileFor(page, lang)), /\[Phone Number\]|\bPhD\b|Evelyn|href="#"|TODO/, `${page} (${lang})`);
+    }
+  }
+});
+
+test("the consultation page matches the booking setting", () => {
+  for (const lang of LANGS) {
+    const html = decode(read(fileFor("consultation", lang)));
+    const address = site.bookingUrl(lang);
+    if (address) {
+      assert.ok(html.includes(`<iframe`) && html.includes(address), lang);
+    } else {
+      assert.doesNotMatch(html, /<iframe/);
+      assert.ok(html.includes(site.consultationText.soonTitle[lang]));
+    }
+    assert.ok(html.includes(site.consultationText.emergencyText[lang]));
+  }
+});

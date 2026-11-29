@@ -1,8 +1,8 @@
-# Professor Sahar Shaker Sheta — Clinical Portfolio
+# Prof. Sahar Shaker Sheta — portfolio website
 
-A responsive Next.js portfolio for Prof. Sahar Shaker Sheta, Professor of Pediatrics and Pediatric Cardiology at Kasr Al Ainy Faculty of Medicine, Cairo University.
+A bilingual website (Arabic by default, English at `/en`) with seven pages: home, career, research, teaching and training, awards and memberships, community service, and online consultation.
 
-## Local development
+## Run it
 
 ```bash
 npm install
@@ -11,11 +11,31 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Checks
+## Edit the content
+
+All text lives in `src/content/`. Each translated item has an `ar` and an `en` version.
+
+| To change | File |
+|---|---|
+| Calendly address, email, phone, clinic address | `site.ts` |
+| Name, photo, current positions, biography, expertise | `profile.ts` |
+| Degrees, appointments, leadership, assignments | `career.ts` |
+| Research | `publications.ts`, `conferences.ts`, `theses.ts`, `remedy.ts` |
+| Courses, fellowships | `teaching.ts` |
+| Awards, memberships | `awards.ts` |
+| Volunteer work | `community.ts` |
+
+To switch on online booking, paste the Calendly address into `bookingUrls` in `src/content/site.ts`.
+
+## Check it
 
 ```bash
 npm run lint
+npm run check:content
 npm run build
+npm run check:export
 ```
 
-See [deployment-plan.md](./deployment-plan.md) for the free GitHub + Vercel publishing steps and exact expected cost.
+`check:content` expects a fixed number of items in each list. When you add an item, update its count in `scripts/check-content.mjs`. The checks need Node 22.6 or newer.
+
+See [deployment-plan.md](./deployment-plan.md) for publishing to GitHub and Vercel.

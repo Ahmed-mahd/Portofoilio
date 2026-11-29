@@ -1,1 +1,16 @@
-{"routes":[{"path":"/","title":"Prof. Sahar Shaker Sheta — Pediatric Cardiology"}]}
+{"routes":[
+  {"path":"/","title":"الرئيسية"},
+  {"path":"/career","title":"المسيرة المهنية"},
+  {"path":"/research","title":"الأبحاث"},
+  {"path":"/teaching","title":"التعليم والتدريب"},
+  {"path":"/awards","title":"الجوائز والعضويات"},
+  {"path":"/community","title":"العمل المجتمعي"},
+  {"path":"/consultation","title":"حجز استشارة"},
+  {"path":"/en","title":"Home"},
+  {"path":"/en/career","title":"Career"},
+  {"path":"/en/research","title":"Research"},
+  {"path":"/en/teaching","title":"Teaching & Training"},
+  {"path":"/en/awards","title":"Awards & Memberships"},
+  {"path":"/en/community","title":"Community Service"},
+  {"path":"/en/consultation","title":"Book a Consultation"}
+]}

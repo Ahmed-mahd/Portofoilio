@@ -1,0 +1,8 @@
+import { CommunityPage } from "@/components/pages/CommunityPage";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata("community", "ar");
+
+export default function Page() {
+  return <CommunityPage lang="ar" />;
+}

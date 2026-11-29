@@ -10,17 +10,16 @@ Use **GitHub Free** for source control and **Vercel Hobby** for hosting this pub
 | GitHub Free | **$0/month** | Public or private repository; unlimited collaborators on public repositories subject to GitHub terms. |
 | Vercel Hobby | **$0/month** | Suitable for personal, non-commercial projects and includes HTTPS plus a `vercel.app` domain. |
 | Custom domain | **$0 required** | Use the assigned Vercel URL. A custom domain is optional and would be a separate registrar cost. |
-| Email/booking service | **$0 currently** | The project uses `mailto:` and existing placeholder appointment data; no third-party service is configured. |
+| Online booking (Calendly) | **$0 on the free plan** | Check Calendly's current plans; paid features are not needed for the embed used here. |
 | **Total required cost** | **$0/month** | Assumes personal/non-commercial use and usage remains within free-plan limits. |
 
 Vercel plan terms and limits can change. If the site becomes a commercial service, receives unusually high traffic, or needs paid team features, re-check the current Vercel pricing and terms before upgrading.
 
 ## Before publishing
 
-1. Replace every `TODO` contact placeholder in `src/app/data.ts`, especially the phone number, appointment URL, office address, and social profile URLs.
-2. Confirm that the portrait images and publication links are approved for public use.
-3. Run `npm install`, `npm run lint`, and `npm run build` locally.
-4. Confirm that `http://localhost:3000/manus-routes.json` returns the route JSON rather than an HTML fallback.
+1. Work through `TODO.md`.
+2. Confirm that the portrait and publication links are approved for public use.
+3. Run `npm install`, `npm run lint`, `npm run check:content`, `npm run build` and `npm run check:export`.
 
 ## Publish to GitHub
 
@@ -50,7 +49,7 @@ Do not commit secrets. This repository currently has no required environment var
 7. Do not add environment variables for the current version.
 8. Select **Deploy**.
 9. Open the generated `https://<project-name>.vercel.app` URL.
-10. Verify the home page, portrait images, navigation anchors, publication links, mobile menu, and `/manus-routes.json`.
+10. Verify all pages in both languages, the language toggle, publication links, the phone menu, the booking page, and `/manus-routes.json`.
 
 ## Ongoing updates
 
