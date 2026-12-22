@@ -1,7 +1,5 @@
-# Before publishing
+# Before the final handover
 
-- [ ] Add the Calendly address in `src/content/site.ts`.
-- [ ] Add the public email, phone and clinic address, if any, in `src/content/site.ts`.
-- [ ] Have Prof. Sheta review the Arabic text.
-- [ ] Confirm dates and spellings with Prof. Sheta.
-- [ ] Replace the photo with a recent, high-resolution one.
+- [ ] Prof. Sheta reviews the Arabic text and confirms dates and spellings.
+- [ ] In Calendly: rename "30 Minute Meeting", add a short description, set the meeting location (video or phone) and check the available days and hours.
+- [ ] Optional: add clinic opening hours, a custom domain in Vercel.

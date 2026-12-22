@@ -29,7 +29,7 @@ export const honoraryAwards: Entry[] = [
 
 export const otherHonors: Entry[] = [
   {
-    period: "2014",
+    period: "2014–",
     title: {
       ar: "الزمالة الشرفية للجمعية الأمريكية لتصوير القلب بالموجات فوق الصوتية (FASE)",
       en: "Honorary Fellow of the American Society of Echocardiography (FASE)",

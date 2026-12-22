@@ -50,14 +50,15 @@ export const degrees: { year: string; title: Text; place: Text; honors?: Text; t
 
 export const certifications: Entry[] = [
   {
-    period: "2004",
-    title: {
-      ar: "البورد الأمريكي للتصوير التشخيصي للقلب بالموجات فوق الصوتية (ARDCS)",
-      en: "American Board of Diagnostic Cardiac Sonography (ARDCS)",
+    period: "2004–",
+    title: { ar: "شهادة RDCS (ARDMS)", en: "RDCS (ARDMS)" },
+    place: {
+      ar: "أخصائي تصوير القلب التشخيصي المسجّل، السجل الأمريكي للتصوير الطبي التشخيصي",
+      en: "Registered Diagnostic Cardiac Sonographer, American Registry for Diagnostic Medical Sonography",
     },
   },
   {
-    period: "2014",
+    period: "2014–",
     title: {
       ar: "الزمالة الشرفية للجمعية الأمريكية لتصوير القلب بالموجات فوق الصوتية (FASE)",
       en: "Honorary Fellow of the American Society of Echocardiography (FASE)",

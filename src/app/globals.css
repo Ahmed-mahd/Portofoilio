@@ -187,7 +187,7 @@ html[dir="rtl"] .en { text-align: right; }
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 60% center;
+  object-position: 50% 15%;
   border-radius: 12px 12px 0 0;
 }
 /* The signature mark: an echocardiogram's colour scale. */
@@ -221,6 +221,7 @@ html[dir="rtl"] .en { text-align: right; }
 
 .booking-band { background: var(--mist); }
 .booking-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.booking-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 
 /* ─── Inner pages ─── */
 .page-header { padding-block: 44px 36px; background: var(--mist); }
@@ -306,6 +307,8 @@ html[dir="rtl"] .en { text-align: right; }
 .soon { padding: 40px 24px; border: 2px dashed var(--line); border-radius: 12px; background: var(--mist); text-align: center; }
 .section .soon h2 { justify-content: center; margin-block-end: 0; }
 .booking-extra { margin-block-start: 16px; color: var(--muted); font-size: 0.95rem; }
+.clinic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; gap: 32px; }
+.map { display: block; width: 100%; height: 320px; border: 1px solid var(--line); border-radius: 12px; }
 .contact-list div { padding-block: 10px; }
 .contact-list dt { color: var(--muted); font-size: 0.95rem; }
 .contact-list dd { font-weight: 600; }
@@ -313,6 +316,13 @@ html[dir="rtl"] .en { text-align: right; }
 /* ─── Footer and 404 ─── */
 .site-footer { padding-block: 40px; background: var(--ink); color: #c9dae0; font-size: 0.95rem; }
 .footer-name { color: #fff; font-family: var(--font-display), sans-serif; font-size: 1.125rem; font-weight: 700; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-block-start: 8px; }
+.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-block-start: 24px; padding-block-start: 12px; border-block-start: 1px solid rgb(255 255 255 / 22%); color: #9fb7c0; font-size: 0.875rem; }
+.dev-credit { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+.dev-credit strong { color: #fff; font-weight: 600; }
+.dev-role::before { content: "·"; margin-inline-end: 6px; }
+.site-footer .dev-credit a { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; }
+.dev-credit svg { width: 18px; height: 18px; }
 .site-footer ul { display: flex; flex-wrap: wrap; column-gap: 24px; margin-block: 20px; }
 .site-footer a { display: inline-block; padding-block: 8px; color: #fff; }
 .site-footer :focus-visible { outline-color: #fff; }
@@ -371,6 +381,8 @@ html[dir="rtl"] .en { text-align: right; }
   .entry-period:empty { display: none; }
   .section { padding-block: 32px; }
   .calendly { height: 900px; }
+  .clinic { grid-template-columns: 1fr; }
+  .map { height: 260px; }
   .book-bar {
     display: flex;
     position: fixed;
@@ -379,6 +391,9 @@ html[dir="rtl"] .en { text-align: right; }
     box-shadow: 0 8px 24px rgb(18 49 63 / 28%);
   }
   .site-footer { padding-block-end: 100px; }
+  /* On phones the role takes its own line, so no separator dot is left at a line start. */
+  .dev-role { flex-basis: 100%; }
+  .dev-role::before { content: none; }
 }
 
 @media (max-width: 360px) {

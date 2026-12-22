@@ -6,7 +6,9 @@ export const profile = {
     ar: "أستاذ طب الأطفال وقلب الأطفال، كلية طب قصر العيني، جامعة القاهرة",
     en: "Professor of Pediatrics and Pediatric Cardiology, Kasr Al Ainy Faculty of Medicine, Cairo University",
   },
-  photo: "/Profile-picture.jpeg",
+  photo: "/sahar-sheta.jpg",
+  photoWidth: 1170,
+  photoHeight: 1280,
   photoAlt: { ar: "صورة الأستاذة الدكتورة سحر شاكر شتا", en: "Portrait of Prof. Sahar Shaker Sheta" },
 };
 

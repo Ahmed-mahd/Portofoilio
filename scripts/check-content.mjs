@@ -107,3 +107,23 @@ test("booking is shown only for a real Calendly address", () => {
   assert.equal(site.bookingUrl("ar", { ar: "", en: good }), good);
   assert.equal(site.bookingUrl("en", { ar: good, en: "" }), good);
 });
+
+test("the clinic details and booking address are filled in", () => {
+  const { contactDetails, bookingUrl } = site;
+  assert.equal(contactDetails.phone.replace(/\s/g, ""), "+201212100858");
+  assert.match(contactDetails.address.ar, /90 .*وادي النيل.*الدور الثاني.*المهندسين/);
+  assert.match(contactDetails.address.en, /90 Wadi El Nile Street.*Mohandessin/);
+  assert.match(contactDetails.mapUrl, /^https:\/\/maps\.app\.goo\.gl\/zBZQ5tYCgbnB1mSr9$/);
+  for (const lang of ["ar", "en"]) assert.equal(bookingUrl(lang), "https://calendly.com/sssheta");
+});
+
+test("her email, the sonography credential and the developer credit are correct", () => {
+  assert.equal(site.contactDetails.email, "Sssheta@yahoo.com");
+  const credential = career.certifications[0];
+  assert.equal(credential.title.en, "RDCS (ARDMS)");
+  assert.match(credential.place.en, /Registered Diagnostic Cardiac Sonographer.*American Registry for Diagnostic Medical Sonography/);
+  assert.doesNotMatch(JSON.stringify(career), /ARDCS|American Board of Diagnostic/);
+  assert.equal(site.developerCredit.name.en, "Ahmed Mahmoud Yousef");
+  assert.equal(site.developerCredit.linkedin, "https://www.linkedin.com/in/ahmed-mahmoud-4b719a1a5");
+  assert.equal(site.developerCredit.email, "ahmedmahmoudyousef@gmail.com");
+});

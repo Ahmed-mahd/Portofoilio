@@ -4,7 +4,7 @@ import { conferences } from "@/content/conferences";
 import { biography, currentPositions, expertise, homeText, pageSummaries, profile } from "@/content/profile";
 import { publications } from "@/content/publications";
 import { pathFor } from "@/content/routes";
-import { navLabels } from "@/content/site";
+import { contactDetails, navLabels, phoneHref, ui } from "@/content/site";
 import { coursesDirected, regionalTraining } from "@/content/teaching";
 import { supervisedTheses } from "@/content/theses";
 import type { Lang } from "@/content/types";
@@ -35,7 +35,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="portrait">
-            <Image src={profile.photo} alt={profile.photoAlt[lang]} width={1179} height={1012} priority />
+            <Image src={profile.photo} alt={profile.photoAlt[lang]} width={profile.photoWidth} height={profile.photoHeight} priority />
             <div className="flow-scale" aria-hidden="true" />
           </div>
         </div>
@@ -101,7 +101,12 @@ export function HomePage({ lang }: { lang: Lang }) {
       <div className="section booking-band">
         <div className="wrap">
           <h2>{homeText.bookingTitle[lang]}</h2>
-          <BookButton lang={lang} />
+          <div className="booking-actions">
+            <BookButton lang={lang} />
+            <p>
+              {ui.orCall[lang]}: <a href={phoneHref} dir="ltr">{contactDetails.phone}</a>
+            </p>
+          </div>
         </div>
       </div>
     </>

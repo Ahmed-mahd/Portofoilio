@@ -1,4 +1,4 @@
-import { bookingUrl, consultationText as t, contactDetails } from "@/content/site";
+import { bookingUrl, consultationText as t, contactDetails, phoneHref } from "@/content/site";
 import type { Lang } from "@/content/types";
 import { PageHeader, Section } from "../ui";
 
@@ -6,7 +6,7 @@ export function ConsultationPage({ lang }: { lang: Lang }) {
   const address = bookingUrl(lang);
   const contacts = [
     { label: t.email, value: contactDetails.email, href: `mailto:${contactDetails.email}` },
-    { label: t.phone, value: contactDetails.phone, href: `tel:${contactDetails.phone.replace(/\s/g, "")}` },
+    { label: t.phone, value: contactDetails.phone, href: phoneHref },
     { label: t.address, value: contactDetails.address[lang] },
   ].filter((contact) => contact.value);
 
@@ -53,8 +53,8 @@ export function ConsultationPage({ lang }: { lang: Lang }) {
         </div>
       )}
 
-      {contacts.length > 0 && (
-        <Section title={t.contactTitle[lang]}>
+      <Section title={t.contactTitle[lang]}>
+        <div className="clinic">
           <dl className="contact-list">
             {contacts.map((contact) => (
               <div key={contact.label.en}>
@@ -62,9 +62,15 @@ export function ConsultationPage({ lang }: { lang: Lang }) {
                 <dd>{contact.href ? <a href={contact.href} dir="ltr">{contact.value}</a> : contact.value}</dd>
               </div>
             ))}
+            <div>
+              <a className="button" href={contactDetails.mapUrl} target="_blank" rel="noopener noreferrer">
+                {t.openMap[lang]}
+              </a>
+            </div>
           </dl>
-        </Section>
-      )}
+          <iframe className="map" src={contactDetails.mapEmbedUrl} title={t.mapTitle[lang]} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </div>
+      </Section>
     </>
   );
 }

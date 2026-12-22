@@ -88,3 +88,50 @@ test("the consultation page matches the booking setting", () => {
     assert.ok(html.includes(site.consultationText.emergencyText[lang]));
   }
 });
+
+test("the clinic phone, address and map reach the consultation page, and the phone reaches every footer", () => {
+  const { contactDetails } = site;
+  const tel = `tel:${contactDetails.phone.replace(/\s/g, "")}`;
+  for (const lang of LANGS) {
+    const html = decode(read(fileFor("consultation", lang)));
+    for (const text of [tel, contactDetails.address[lang], contactDetails.mapUrl, "output=embed"]) {
+      assert.ok(html.includes(text), `consultation (${lang}) is missing: ${text}`);
+    }
+    for (const page of routes.PAGE_KEYS) {
+      assert.ok(decode(read(fileFor(page, lang))).includes(tel), `${page} (${lang}) has no phone link`);
+    }
+  }
+});
+
+test("pages are ready to share: icon, link preview and language alternates", () => {
+  for (const lang of LANGS) {
+    const html = read(fileFor("home", lang));
+    assert.match(html, /rel="icon"/);
+    assert.match(html, /property="og:image"/);
+    assert.match(html, /hrefLang="ar"|hreflang="ar"/);
+    assert.match(html, /hrefLang="en"|hreflang="en"/);
+  }
+  assert.ok(existsSync("out/sitemap.xml") && existsSync("out/robots.txt"));
+  assert.equal((readFileSync("out/sitemap.xml", "utf8").match(/<loc>/g) ?? []).length, 14);
+});
+
+test("every page carries the developer credit with both links, and her email is on the consultation page", () => {
+  const { developerCredit, contactDetails } = site;
+  for (const lang of LANGS) {
+    for (const page of routes.PAGE_KEYS) {
+      const html = decode(read(fileFor(page, lang)));
+      for (const text of [developerCredit.name[lang], developerCredit.role[lang], developerCredit.linkedin, `mailto:${developerCredit.email}`]) {
+        assert.ok(html.includes(text), `${page} (${lang}) footer is missing: ${text}`);
+      }
+    }
+    assert.ok(decode(read(fileFor("consultation", lang))).includes(`mailto:${contactDetails.email}`), `consultation (${lang}) has no email link`);
+  }
+});
+
+test("the old credential name and the old photo are gone", () => {
+  for (const lang of LANGS) {
+    for (const page of routes.PAGE_KEYS) {
+      assert.doesNotMatch(read(fileFor(page, lang)), /ARDCS|Profile-picture/, `${page} (${lang})`);
+    }
+  }
+});
