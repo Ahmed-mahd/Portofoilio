@@ -1,6 +1,7 @@
 {"routes":[
   {"path":"/","title":"الرئيسية"},
   {"path":"/career","title":"المسيرة المهنية"},
+  {"path":"/international","title":"الخبرة الدولية"},
   {"path":"/research","title":"الأبحاث"},
   {"path":"/teaching","title":"التعليم والتدريب"},
   {"path":"/awards","title":"الجوائز والعضويات"},
@@ -8,6 +9,7 @@
   {"path":"/consultation","title":"حجز استشارة"},
   {"path":"/en","title":"Home"},
   {"path":"/en/career","title":"Career"},
+  {"path":"/en/international","title":"International Experience"},
   {"path":"/en/research","title":"Research"},
   {"path":"/en/teaching","title":"Teaching & Training"},
   {"path":"/en/awards","title":"Awards & Memberships"},

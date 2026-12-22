@@ -6,8 +6,10 @@ export const teachingText = {
     ar: "الدورات وورش العمل التي أدارتها أو شاركت في تدريسها، والمنح والزمالات الدولية، والتدريب الذي حصلت عليه.",
     en: "Courses and workshops she directed or taught, international fellowships and her own training.",
   },
-  coursesDirected: { ar: "إدارة الدورات وورش العمل", en: "Course director and workshop instructor" },
-  regionalTraining: { ar: "التدريب الطبي الإقليمي والدولي", en: "International and regional medical training" },
+  courseDirector: {
+    ar: "مدير الدورات ومشرف ورش العمل على المستويين الدولي والوطني",
+    en: "International and National Course Director and Workshop Supervisor",
+  },
   fellowships: { ar: "الزمالات والمنح الدولية", en: "International fellowships and scholarships" },
   coursesAttended: { ar: "الدورات التدريبية التي حصلت عليها", en: "Professional courses attended" },
 };
@@ -95,37 +97,23 @@ export const regionalTraining: Entry[] = [
   { period: "2010", title: { ar: "تدريب عملي على أساسيات تصوير قلب الأطفال ثنائي الأبعاد للأطباء اليمنيين", en: "Fundamentals of Two-Dimensional Pediatric Echocardiography: hands-on training for Yemeni physicians" }, place: nti },
 ];
 
-export const fellowships: Entry[] = [
-  {
-    period: "2011, 2017",
-    title: { ar: "زمالة دانيال تيرنبرغ (المملكة المتحدة / الشرق الأوسط)، أكاديمية العلوم الطبية", en: "Daniel Turnberg UK/Middle East Fellowship, Academy of Medical Sciences" },
-    place: { ar: "قسم تصوير قلب الجنين، مستشفى كينغز كوليدج، لندن، المملكة المتحدة", en: "Fetal Echocardiography Department, King's College Hospital, London, UK" },
-    note: { ar: "منحة زمالة إضافية عام 2017", en: "Additional fellowship award in 2017" },
-  },
-  {
-    period: "2009",
-    title: { ar: "الزمالة الألمانية من الهيئة الألمانية للتبادل العلمي (DAAD)", en: "German Fellowship, DAAD (German Academic Exchange Service)" },
-    place: { ar: "مركز القلب بكولونيا، المستشفى الجامعي ومستشفى الأطفال بكولونيا، ألمانيا", en: "Heart Center Cologne, University Hospital of Cologne and Children's Hospital Cologne, Germany" },
-  },
-  {
-    period: "1997",
-    title: { ar: "زميلة بمستشفى سانت جوستين للأطفال", en: "Fellow, Sainte-Justine Children's Hospital" },
-    place: { ar: "قسم قلب الأطفال، وحدة قلب الجنين، مونتريال، كندا", en: "Pediatric Cardiology Department, Fetal Division, Montreal, Canada" },
-  },
+/** The first year of a period such as "2013, 2015" or "2011", newest first when sorted. */
+const lastYear = (entry: Entry) => Math.max(...(entry.period ?? "0").match(/\d{4}/g)!.map(Number));
+
+/** Her own courses and her training for physicians in Egypt and abroad, as one list, newest first. */
+export const courseDirectorAndSupervisor: Entry[] = [...coursesDirected, ...regionalTraining].sort((a, b) => lastYear(b) - lastYear(a));
+
+/** Courses she attended outside Egypt. */
+export const coursesAttendedAbroad: Entry[] = [
   {
     period: "1996",
-    title: { ar: "زميلة زائرة بمستشفى كولومبيا بريسبيتيريان", en: "Visiting Fellow, Columbia Presbyterian Hospital" },
-    place: { ar: "قسم قلب الأطفال، نيويورك، الولايات المتحدة", en: "Pediatric Cardiology Department, New York, USA" },
+    title: { ar: "دورة عملية في تصوير قلب الجنين", en: "Hands-on Fetal Echocardiography Course" },
+    place: { ar: "مستشفى كولومبيا-بريسبيتيريان، نيويورك، الولايات المتحدة", en: "Columbia-Presbyterian Hospital, New York, USA" },
   },
   {
-    period: "1995, 2004",
-    title: { ar: "زميلة دولية بمؤسسة كليفلاند كلينك", en: "International Fellow, Cleveland Clinic Foundation" },
-    place: { ar: "قسم قلب الأطفال، كليفلاند، أوهايو، الولايات المتحدة", en: "Pediatric Cardiology Department, Cleveland, Ohio, USA" },
-  },
-  {
-    period: "1987",
-    title: { ar: "منحة دراسية بمستشفى توبنغن", en: "Scholar, Tübingen Hospital" },
-    place: { ar: "قسم طب الأطفال، ألمانيا", en: "Pediatric Department, Germany" },
+    period: "1995",
+    title: { ar: "دورة تصوير القلب عبر المريء (TEE)", en: "Transesophageal Echocardiography (TEE) Course" },
+    place: { ar: "مؤسسة كليفلاند كلينك، أوهايو، الولايات المتحدة", en: "Cleveland Clinic Foundation, Cleveland, Ohio, USA" },
   },
 ];
 
@@ -135,14 +123,5 @@ export const coursesAttended: Entry[] = [
     title: { ar: "دورة التنفس الصناعي بوحدة الرعاية المركزة", en: "Mechanical Ventilation Course, Critical Care Unit" },
     place: cuch,
   },
-  {
-    period: "1996",
-    title: { ar: "دورة عملية في تصوير قلب الجنين", en: "Hands-on Fetal Echocardiography Course" },
-    place: { ar: "مستشفى كولومبيا بريسبيتيريان، نيويورك، الولايات المتحدة", en: "Columbia Presbyterian Hospital, New York, USA" },
-  },
-  {
-    period: "1995",
-    title: { ar: "دورة تصوير القلب عبر المريء (TEE)", en: "Transesophageal Echocardiography (TEE) Course" },
-    place: { ar: "مؤسسة كليفلاند كلينك، أوهايو، الولايات المتحدة", en: "Cleveland Clinic Foundation, Cleveland, Ohio, USA" },
-  },
+  ...coursesAttendedAbroad,
 ];

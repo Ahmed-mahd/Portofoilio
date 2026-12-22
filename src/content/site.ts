@@ -44,6 +44,7 @@ export const phoneHref = `tel:${contactDetails.phone.replace(/\s/g, "")}`;
 export const navLabels: Record<PageKey, Text> = {
   home: { ar: "الرئيسية", en: "Home" },
   career: { ar: "المسيرة المهنية", en: "Career" },
+  international: { ar: "الخبرة الدولية", en: "International Experience" },
   research: { ar: "الأبحاث", en: "Research" },
   teaching: { ar: "التعليم والتدريب", en: "Teaching & Training" },
   awards: { ar: "الجوائز والعضويات", en: "Awards & Memberships" },
@@ -58,7 +59,7 @@ export const ui = {
   footerNav: { ar: "روابط الصفحات", en: "Pages" },
   // Each toggle is labelled in the language it switches to.
   switchLanguage: { ar: "English", en: "العربية" },
-  bookOnline: { ar: "احجز استشارة عبر الإنترنت", en: "Book an online consultation" },
+  bookOnline: { ar: "احجز استشارة عن بُعد", en: "Book a virtual consultation" },
   viewPublication: { ar: "عرض البحث", en: "View publication" },
   onThisPage: { ar: "في هذه الصفحة", en: "On this page" },
   rights: { ar: "جميع الحقوق محفوظة.", en: "All rights reserved." },
@@ -66,7 +67,7 @@ export const ui = {
 } satisfies Record<string, Text>;
 
 export const consultationText = {
-  title: { ar: "حجز استشارة عبر الإنترنت", en: "Book an online consultation" },
+  title: { ar: "حجز استشارة عن بُعد", en: "Book a virtual consultation" },
   stepsTitle: { ar: "خطوات الحجز", en: "How booking works" },
   steps: [
     { ar: "اختر الاستشارة.", en: "Choose the consultation." },

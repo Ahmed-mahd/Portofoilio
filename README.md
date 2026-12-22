@@ -1,6 +1,6 @@
 # Prof. Sahar Shaker Sheta — portfolio website
 
-A bilingual website (Arabic by default, English at `/en`) with seven pages: home, career, research, teaching and training, awards and memberships, community service, and online consultation.
+A bilingual website (Arabic by default, English at `/en`) with eight pages: home, career, international experience, research, teaching and training, awards and memberships, community service, and virtual consultation.
 
 ## Run it
 
@@ -20,6 +20,7 @@ All text lives in `src/content/`. Each translated item has an `ar` and an `en` v
 | Calendly address, email, phone, clinic address | `site.ts` |
 | Name, photo, current positions, biography, expertise | `profile.ts` |
 | Degrees, appointments, leadership, assignments | `career.ts` |
+| Fellowships and the international experience page | `international.ts` |
 | Research | `publications.ts`, `conferences.ts`, `theses.ts`, `remedy.ts` |
 | Courses, fellowships | `teaching.ts` |
 | Awards, memberships | `awards.ts` |

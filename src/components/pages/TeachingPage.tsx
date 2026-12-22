@@ -1,13 +1,13 @@
+import { fellowshipGroups } from "@/content/international";
 import { ui } from "@/content/site";
-import { coursesAttended, coursesDirected, fellowships, regionalTraining, teachingText } from "@/content/teaching";
+import { courseDirectorAndSupervisor, coursesAttended, teachingText } from "@/content/teaching";
 import type { Lang } from "@/content/types";
 import { EntryList, JumpMenu, PageHeader, Section } from "../ui";
 
 export function TeachingPage({ lang }: { lang: Lang }) {
   const lists = [
-    { id: "courses", title: teachingText.coursesDirected, entries: coursesDirected },
-    { id: "regional", title: teachingText.regionalTraining, entries: regionalTraining },
-    { id: "fellowships", title: teachingText.fellowships, entries: fellowships },
+    { id: "courses", title: teachingText.courseDirector, entries: courseDirectorAndSupervisor },
+    { id: "fellowships", title: teachingText.fellowships, entries: fellowshipGroups.flatMap((group) => group.items) },
     { id: "training", title: teachingText.coursesAttended, entries: coursesAttended },
   ];
 

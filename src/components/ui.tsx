@@ -62,14 +62,16 @@ export function JumpMenu({ label, items }: { label: string; items: { id: string;
   );
 }
 
-export function EntryList({ entries, lang }: { entries: Entry[]; lang: Lang }) {
+/** `level` is the heading level of each entry title: 3 normally, 4 when the list sits under a sub-heading. */
+export function EntryList({ entries, lang, level = 3 }: { entries: Entry[]; lang: Lang; level?: 3 | 4 }) {
+  const Title = `h${level}` as const;
   return (
     <ul className="entries">
       {entries.map((entry) => (
         <li key={`${entry.period ?? ""}${entry.title.en}`}>
           <p className="entry-period">{entry.period && <Period value={entry.period} lang={lang} />}</p>
           <div>
-            <h3>{entry.title[lang]}</h3>
+            <Title>{entry.title[lang]}</Title>
             {entry.place && <p>{entry.place[lang]}</p>}
             {entry.note && <p className="entry-note">{entry.note[lang]}</p>}
             {entry.points && (

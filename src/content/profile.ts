@@ -15,7 +15,10 @@ export const profile = {
 export const currentPositions: { title: Text; place: Text; since?: Text }[] = [
   {
     title: { ar: "رئيس قسم قلب الأطفال", en: "Head of the Pediatric Cardiology Department" },
-    place: { ar: "مستشفى أبو الريش للأطفال التخصصي", en: "Abu El-Reesh Specialized Children's Hospital" },
+    place: {
+      ar: "مستشفى أبو الريش للأطفال، القصر العيني، جامعة القاهرة",
+      en: "Abu El-Reesh Specialized Children's Hospital, Kasr Al Ainy, Cairo University",
+    },
   },
   {
     title: { ar: "أستاذ طب الأطفال", en: "Professor of Pediatrics" },
@@ -45,16 +48,28 @@ export const currentPositions: { title: Text; place: Text; since?: Text }[] = [
 
 export const biography: Text[] = [
   {
-    ar: "الأستاذة الدكتورة سحر شاكر شتا أستاذة طب الأطفال وقلب الأطفال بكلية طب قصر العيني، جامعة القاهرة، ورئيسة قسم قلب الأطفال بمستشفى أبو الريش للأطفال التخصصي، وقد سبق لها رئاسة أحد أقسام طب الأطفال بالمستشفى.",
-    en: "Prof. Sahar Shaker Sheta is Professor of Pediatrics and Pediatric Cardiology at Kasr Al Ainy Faculty of Medicine, Cairo University, and heads the Pediatric Cardiology Department at Abu El-Reesh Specialized Children's Hospital, where she previously headed one of its pediatrics departments.",
+    ar: "تُعد الأستاذة الدكتورة سحر شاكر شتا من الكفاءات الأكاديمية والطبية المتميزة في مجال طب الأطفال وأمراض قلب الأطفال، حيث تشغل منصب أستاذ طب الأطفال وأمراض قلب الأطفال بكلية طب قصر العيني، جامعة القاهرة، ورئيس قسم قلب الأطفال بمستشفى أبو الريش التخصصي للأطفال. كما سبق لها تولي رئاسة أحد أقسام طب الأطفال بالمستشفى، وأسهمت من خلال مسيرتها القيادية في دعم وتطوير الخدمات الطبية والممارسة الأكاديمية في مجال طب الأطفال.",
+    en: "Professor Sahar Shaker Sheta is a distinguished Professor of Pediatrics and Pediatric Cardiology at Kasr Al Ainy Faculty of Medicine, Cairo University, and Head of the Pediatric Cardiology Department at Abu El-Reesh Specialized Children’s Hospital. She previously served as Head of one of the hospital’s Pediatrics Departments, contributing to the advancement of pediatric clinical services and academic practice.",
   },
   {
-    ar: "حصلت على بكالوريوس الطب والجراحة بمرتبة الشرف عام 1989، والماجستير بمرتبة الشرف عام 1993، والدكتوراه في طب الأطفال عام 1998، وتدرّبت في مراكز لقلب الأطفال بالولايات المتحدة وكندا وألمانيا والمملكة المتحدة.",
-    en: "She received her MBBCh with highest honors in 1989, her MSc with highest honors in 1993 and her MD in Pediatrics in 1998, and trained at pediatric cardiology centers in the United States, Canada, Germany and the United Kingdom.",
+    ar: "حصلت على درجة البكالوريوس في الطب والجراحة بتقدير امتياز مع مرتبة الشرف عام 1989، ودرجة الماجستير بتقدير امتياز مع مرتبة الشرف عام 1993، ثم درجة الدكتوراه في طب الأطفال عام 1998. واستكمالًا لمسيرتها العلمية والمهنية، تلقت تدريبًا وزمالات إكلينيكية متخصصة في عدد من أبرز المراكز الطبية العالمية بالولايات المتحدة الأمريكية وكندا وألمانيا والمملكة المتحدة، شملت كليفلاند كلينك، ومستشفى كولومبيا-بريسبتيريان، ومستشفى سانت جوستين للأطفال، ومستشفى كينغز كوليدج، والمستشفى الجامعي بمدينة كولونيا.",
+    en: "She earned her Bachelor of Medicine and Surgery (MBBCh) with highest honors in 1989, her Master of Science (MSc) with highest honors in 1993, and her Doctorate of Medicine (MD) in Pediatrics in 1998. Her extensive international training includes prestigious fellowships and clinical appointments at leading pediatric and cardiovascular institutions across the United States, Canada, Germany, and the United Kingdom, including Cleveland Clinic, Columbia-Presbyterian Hospital, St. Justin’s Children’s Hospital, King’s College Hospital, and the University Hospital of Cologne.",
   },
   {
-    ar: "مثّلت مصر في دراسة REMEDY الدولية لأمراض القلب الروماتيزمية، ونظّمت دورات تدريبية في تصوير القلب بالموجات فوق الصوتية لأطباء من مصر وليبيا واليمن، وشاركت في قوافل طبية للأطفال في مصر والسودان.",
-    en: "She served as Egypt's national representative in the international REMEDY study of rheumatic heart disease, has run echocardiography training for physicians from Egypt, Libya and Yemen, and has joined medical missions for children in Egypt and Sudan.",
+    ar: "وتشمل خبراتها الإكلينيكية التشخيص والتقييم والعلاج المتكامل لأمراض القلب والأوعية الدموية لدى الأطفال، مع خبرة متخصصة في تخطيط صدى القلب (الإيكو) والقسطرة القلبية للأطفال، بما في ذلك القسطرة القلبية التداخلية.",
+    en: "Her clinical expertise encompasses the comprehensive management of pediatric cardiovascular conditions, with particular expertise in pediatric echocardiography and cardiac catheterization.",
+  },
+  {
+    ar: "وعلى صعيد البحث العلمي والتعاون الدولي، مثّلت مصر في عدد من الدراسات والأبحاث الطبية متعددة الجنسيات، ومن أبرزها الدراسة الدولية REMEDY المعنية بأمراض القلب الروماتيزمية. كما امتدت إسهاماتها الأكاديمية إلى مجال التعليم الطبي وبناء القدرات، حيث تولت تنظيم وتقديم برامج تدريبية متخصصة في تخطيط صدى القلب (الإيكو) للأطباء في مختلف أنحاء منطقة الشرق الأوسط.",
+    en: "As a recognized contributor to international cardiovascular research, Professor Sheta represented Egypt in several multinational studies, most notably the international REMEDY study on rheumatic heart disease. Her academic contributions extend beyond clinical practice and research to medical education and capacity building, having led echocardiography training programs for physicians across the Middle East.",
+  },
+  {
+    ar: "ولم تقتصر إسهاماتها على العمل الأكاديمي والإكلينيكي، بل امتدت لتشمل العمل الطبي والإنساني، إذ شاركت في عدد من القوافل والبعثات الطبية المعنية بتقديم الرعاية الصحية للأطفال في مصر والسودان، إلى جانب مشاركتها في مبادرات طبية وإنسانية دولية من خلال برنامج الأمم المتحدة الإنمائي (UNDP)، لتقديم الرعاية للأطفال في منطقة البحر الكاريبي.",
+    en: "Her commitment to advancing child health also encompasses humanitarian medicine. She has participated in medical missions serving children in Egypt and Sudan, as well as international humanitarian initiatives through the United Nations Development Programme (UNDP), providing care to children in the Caribbean.",
+  },
+  {
+    ar: "ومن خلال مسيرتها الحافلة بالتميز الإكلينيكي والقيادة الأكاديمية والتعاون البحثي الدولي والعمل الإنساني، أسهمت الأستاذة الدكتورة سحر شاكر شتا في دعم وتطوير تخصص أمراض قلب الأطفال والارتقاء بمستوى الرعاية الصحية المقدمة للأطفال على المستويين الإقليمي والدولي.",
+    en: "Through her clinical leadership, academic contributions, international collaborations, and humanitarian commitment, Professor Sheta has played an important role in advancing pediatric cardiology and improving cardiovascular care for children both regionally and internationally.",
   },
 ];
 
@@ -87,6 +102,13 @@ export const expertise: { title: Text; description: Text }[] = [
       en: "Research, community screening and follow-up, including the international REMEDY study.",
     },
   },
+  {
+    title: { ar: "القسطرة القلبية للأطفال", en: "Pediatric cardiac catheterization" },
+    description: {
+      ar: "القسطرة القلبية التشخيصية والتداخلية لتقييم وعلاج أمراض القلب الخلقية والمكتسبة لدى الرضع والأطفال.",
+      en: "Diagnostic and interventional cardiac catheterization for the evaluation and treatment of congenital and acquired heart conditions in infants and children.",
+    },
+  },
 ];
 
 export const homeText = {
@@ -104,7 +126,11 @@ export const homeText = {
   },
 };
 
-export const pageSummaries: Record<"career" | "research" | "teaching" | "awards" | "community", Text> = {
+export const pageSummaries: Record<"career" | "international" | "research" | "teaching" | "awards" | "community", Text> = {
+  international: {
+    ar: "الزمالات والتدريب والتعيينات والبحوث والبعثات الدولية، والتقدير المهني.",
+    en: "Fellowships, clinical appointments, research, medical missions and recognition abroad.",
+  },
   career: {
     ar: "الدرجات العلمية والشهادات والمناصب والمهام الدولية.",
     en: "Degrees, certifications, appointments, leadership and international assignments.",

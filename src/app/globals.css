@@ -38,7 +38,8 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--font-display), var(--font-body), Tahoma, sans-serif;
   line-height: 1.4;
   text-wrap: balance;
@@ -46,7 +47,7 @@ h3 {
 
 h1 { font-size: clamp(1.85rem, 4.5vw, 3rem); font-weight: 700; }
 h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 600; }
-h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.6; }
+h3, h4 { font-size: 1.0625rem; font-weight: 600; line-height: 1.6; }
 
 a { color: var(--teal); text-underline-offset: 0.2em; }
 ul, ol { list-style: none; }
@@ -145,10 +146,10 @@ html[dir="rtl"] .en { text-align: right; }
   display: flex;
   align-items: center;
   min-height: 52px;
-  padding-inline: 12px;
+  padding-inline: 9px;
   border-block-end: 3px solid transparent;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
 }
@@ -255,6 +256,10 @@ html[dir="rtl"] .en { text-align: right; }
   text-align: center;
 }
 .subsection { margin-block-start: 32px; }
+.lead { max-width: 68ch; margin-block-end: 20px; color: var(--muted); }
+.country { margin-block-start: 28px; }
+.country:first-of-type { margin-block-start: 0; }
+.country > h3 { margin-block-end: 8px; padding-block-end: 6px; border-block-end: 2px solid var(--teal); color: var(--teal); font-size: 1.125rem; }
 .subsection h3 { margin-block-end: 12px; }
 
 /* Dated rows: the period in its own column at the start of the line. */
@@ -331,7 +336,8 @@ html[dir="rtl"] .en { text-align: right; }
 .not-found a { margin-block: 16px 48px; }
 
 /* ─── Tablets and phones ─── */
-@media (max-width: 1000px) {
+/* Eight page links do not fit one row below this width, so the menu button takes over. */
+@media (max-width: 1150px) {
   html { scroll-padding-block-start: 84px; }
   .site-header { inset-block-start: 0; }
   .main-nav { display: none; }

@@ -1,6 +1,8 @@
 import { appointments, assignments, careerText, certifications, degrees, leadership } from "@/content/career";
+import { internationalText } from "@/content/international";
 import { ui } from "@/content/site";
 import type { Lang } from "@/content/types";
+import { FellowshipGroups } from "../FellowshipGroups";
 import { En, EntryList, JumpMenu, PageHeader, Section } from "../ui";
 
 export function CareerPage({ lang }: { lang: Lang }) {
@@ -16,7 +18,7 @@ export function CareerPage({ lang }: { lang: Lang }) {
       <PageHeader title={careerText.title[lang]} intro={careerText.intro[lang]}>
         <JumpMenu
           label={ui.onThisPage[lang]}
-          items={[{ id: "degrees", title: careerText.degrees }, ...lists].map(({ id, title }) => ({ id, title: title[lang] }))}
+          items={[{ id: "degrees", title: careerText.degrees }, { id: "fellowships", title: internationalText.fellowships }, ...lists].map(({ id, title }) => ({ id, title: title[lang] }))}
         />
       </PageHeader>
 
@@ -38,6 +40,10 @@ export function CareerPage({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section id="fellowships" title={internationalText.fellowships[lang]}>
+        <FellowshipGroups lang={lang} />
       </Section>
 
       {lists.map((list) => (

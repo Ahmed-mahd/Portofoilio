@@ -1,6 +1,6 @@
 import type { Lang } from "./types";
 
-export const PAGE_KEYS = ["home", "career", "research", "teaching", "awards", "community", "consultation"] as const;
+export const PAGE_KEYS = ["home", "career", "international", "research", "teaching", "awards", "community", "consultation"] as const;
 
 export type PageKey = (typeof PAGE_KEYS)[number];
 

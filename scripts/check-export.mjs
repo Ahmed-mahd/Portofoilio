@@ -4,8 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const load = (name) => import(`../src/content/${name}.ts`);
-const [routes, publications, conferences, theses, teaching, awards, community, career, site] = await Promise.all(
-  ["routes", "publications", "conferences", "theses", "teaching", "awards", "community", "career", "site"].map(load),
+const [routes, publications, conferences, theses, teaching, awards, community, career, site, international, profile] = await Promise.all(
+  ["routes", "publications", "conferences", "theses", "teaching", "awards", "community", "career", "site", "international", "profile"].map(load),
 );
 
 const LANGS = ["ar", "en"];
@@ -35,7 +35,7 @@ const contains = (page, lang, texts) => {
 const translated = (entries, lang) =>
   entries.flatMap((e) => [e.title[lang], e.place?.[lang], e.note?.[lang], ...(e.points ?? []).map((p) => p[lang])].filter(Boolean));
 
-test("all 14 pages and the 404 page are built with the right language and direction", () => {
+test("every page and the 404 page are built with the right language and direction", () => {
   for (const page of routes.PAGE_KEYS) {
     assert.match(read(fileFor(page, "ar")), /<html[^>]*lang="ar"[^>]*dir="rtl"/, page);
     assert.match(read(fileFor(page, "en")), /<html[^>]*lang="en"[^>]*dir="ltr"/, page);
@@ -61,7 +61,7 @@ test("every research item is on the research pages, marked as English", () => {
 test("every list item reaches its page in both languages", () => {
   for (const lang of LANGS) {
     contains("career", lang, translated([...career.certifications, ...career.appointments, ...career.leadership, ...career.assignments, ...career.degrees], lang));
-    contains("teaching", lang, translated([...teaching.coursesDirected, ...teaching.regionalTraining, ...teaching.fellowships, ...teaching.coursesAttended], lang));
+    contains("teaching", lang, translated([...teaching.courseDirectorAndSupervisor, ...international.fellowshipGroups.flatMap((g) => g.items), ...teaching.coursesAttended], lang));
     contains("awards", lang, translated([...awards.honoraryAwards, ...awards.otherHonors, ...awards.memberships], lang));
     contains("community", lang, translated(community.activities, lang));
   }
@@ -112,7 +112,7 @@ test("pages are ready to share: icon, link preview and language alternates", () 
     assert.match(html, /hrefLang="en"|hreflang="en"/);
   }
   assert.ok(existsSync("out/sitemap.xml") && existsSync("out/robots.txt"));
-  assert.equal((readFileSync("out/sitemap.xml", "utf8").match(/<loc>/g) ?? []).length, 14);
+  assert.equal((readFileSync("out/sitemap.xml", "utf8").match(/<loc>/g) ?? []).length, routes.PAGE_KEYS.length * 2);
 });
 
 test("every page carries the developer credit with both links, and her email is on the consultation page", () => {
@@ -144,4 +144,38 @@ test("the sitemap, canonical links and link preview use the public address", () 
   const html = read(fileFor("home", "ar"));
   assert.ok(html.includes(`content="${base}/sahar-sheta.jpg"`), "link preview image address");
   assert.ok(html.includes(`rel="canonical" href="${base}"`), "canonical address");
+});
+
+test("the about text, expertise, virtual-consultation button and Abu El-Reesh line are on the home page", () => {
+  for (const lang of LANGS) {
+    const texts = [...profile.biography.map((p) => p[lang]), ...profile.expertise.flatMap((a) => [a.title[lang], a.description[lang]]), site.ui.bookOnline[lang], profile.currentPositions[0].place[lang]];
+    contains("home", lang, texts);
+  }
+});
+
+test("the international tab holds every section, and the fellowships also sit under Career after the degrees", () => {
+  for (const lang of LANGS) {
+    const groups = international.fellowshipGroups;
+    contains("international", lang, [
+      international.internationalText.title[lang],
+      international.internationalText.subtitle[lang],
+      ...groups.map((g) => g.country[lang]),
+      ...translated(groups.flatMap((g) => g.items), lang),
+      ...translated([...international.internationalCourses, ...international.internationalAssignments, ...international.humanitarianService, ...international.researchRepresentation, ...international.internationalRecognition, ...international.internationalAffiliations], lang),
+    ]);
+    const careerHtml = decode(read(fileFor("career", lang)));
+    // The last mention of each heading is the section itself; the jump menu above it repeats the titles.
+    const at = (heading) => careerHtml.lastIndexOf(heading);
+    const [degrees, fellowships, certifications] = [career.careerText.degrees[lang], international.internationalText.fellowships[lang], career.careerText.certifications[lang]].map(at);
+    assert.ok(degrees > 0 && degrees < fellowships && fellowships < certifications, `career (${lang}): fellowships must sit between degrees and certifications`);
+    contains("career", lang, [...groups.map((g) => g.country[lang]), ...translated(groups.flatMap((g) => g.items), lang)]);
+  }
+});
+
+test("teaching has one combined course director section and no separate regional section", () => {
+  for (const lang of LANGS) {
+    const html = decode(read(fileFor("teaching", lang)));
+    assert.ok(html.includes(teaching.teachingText.courseDirector[lang]));
+    assert.ok(!html.includes("International and regional medical training") && !html.includes("التدريب الطبي الإقليمي والدولي"));
+  }
 });

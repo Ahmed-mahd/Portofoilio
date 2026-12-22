@@ -4,9 +4,9 @@ import { test } from "node:test";
 
 const load = (name) => import(`../src/content/${name}.ts`);
 
-const [routes, site, profile, career, publications, conferences, theses, remedy, teaching, awards, community] =
+const [routes, site, profile, career, publications, conferences, theses, remedy, teaching, awards, community, international] =
   await Promise.all(
-    ["routes", "site", "profile", "career", "publications", "conferences", "theses", "remedy", "teaching", "awards", "community"].map(load),
+    ["routes", "site", "profile", "career", "publications", "conferences", "theses", "remedy", "teaching", "awards", "community", "international"].map(load),
   );
 
 test("every list has the expected number of items", () => {
@@ -15,9 +15,12 @@ test("every list has the expected number of items", () => {
     conferences: [conferences.conferences, 30],
     supervisedTheses: [theses.supervisedTheses, 21],
     ownTheses: [career.degrees.filter((d) => d.thesis), 2],
-    coursesDirected: [teaching.coursesDirected, 8],
-    regionalTraining: [teaching.regionalTraining, 4],
-    fellowships: [teaching.fellowships, 6],
+    courseDirectorAndSupervisor: [teaching.courseDirectorAndSupervisor, 12],
+    fellowships: [international.fellowshipGroups.flatMap((group) => group.items), 7],
+    fellowshipCountries: [international.fellowshipGroups, 4],
+    internationalCourses: [international.internationalCourses, 2],
+    internationalAssignments: [international.internationalAssignments, 2],
+    internationalAffiliations: [international.internationalAffiliations, 7],
     coursesAttended: [teaching.coursesAttended, 3],
     honors: [awards.honoraryAwards, 3],
     memberships: [awards.memberships, 12],
@@ -25,7 +28,8 @@ test("every list has the expected number of items", () => {
     degrees: [career.degrees, 3],
     appointments: [career.appointments, 5],
     assignments: [career.assignments, 4],
-    expertise: [profile.expertise, 4],
+    expertise: [profile.expertise, 5],
+    biography: [profile.biography, 6],
   };
   for (const [name, [list, expected]] of Object.entries(counts)) {
     assert.equal(list.length, expected, name);
@@ -126,4 +130,24 @@ test("her email, the sonography credential and the developer credit are correct"
   assert.equal(site.developerCredit.name.en, "Ahmed Mahmoud Yousef");
   assert.equal(site.developerCredit.linkedin, "https://www.linkedin.com/in/ahmed-mahmoud-4b719a1a5");
   assert.equal(site.developerCredit.email, "ahmedmahmoudyousef@gmail.com");
+});
+
+test("her wording is used: about text, catheterization, virtual consultation, Abu El-Reesh line", () => {
+  assert.match(profile.biography[0].en, /^Professor Sahar Shaker Sheta is a distinguished Professor of Pediatrics and Pediatric Cardiology/);
+  assert.match(profile.biography[0].ar, /^الأستاذة الدكتورة سحر شاكر شتا|^تُعد الأستاذة الدكتورة سحر شاكر شتا/);
+  assert.ok(profile.expertise.some((area) => area.title.en === "Pediatric cardiac catheterization" && area.title.ar === "القسطرة القلبية للأطفال"));
+  assert.equal(site.ui.bookOnline.en, "Book a virtual consultation");
+  assert.equal(site.consultationText.title.en, "Book a virtual consultation");
+  assert.equal(profile.currentPositions[0].place.ar, "مستشفى أبو الريش للأطفال، القصر العيني، جامعة القاهرة");
+});
+
+test("the international tab exists in both languages, and the sonography credential is RDCS (ARDMS)", () => {
+  assert.ok(routes.PAGE_KEYS.includes("international"));
+  assert.equal(routes.pathFor("international", "ar"), "/international");
+  assert.equal(routes.pathFor("international", "en"), "/en/international");
+  assert.equal(routes.pageFromPath("/en/international/"), "international");
+  assert.equal(site.navLabels.international.en, "International Experience");
+  assert.ok(international.internationalAffiliations.some((entry) => entry.title.en === "RDCS (ARDMS)"));
+  assert.doesNotMatch(JSON.stringify(international), /ARDCS|Grand Turk and/);
+  assert.ok(international.internationalAffiliations.some((entry) => /Fellow and Member, American Society of Echocardiography/.test(entry.title.en)));
 });

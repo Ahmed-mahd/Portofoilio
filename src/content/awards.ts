@@ -44,7 +44,7 @@ export const memberships: Entry[] = [
   member("1991", "عضو نقابة الأطباء المصرية", "Member, Egyptian Medical Syndicate"),
   member("1991", "عضو الجمعية المصرية لطب الأطفال", "Member, Egyptian Pediatric Society"),
   member("1994", "عضو الجمعية الأوروبية لطب الأطفال", "Member, European Pediatric Society"),
-  member("1995", "عضو الجمعية الأمريكية لتصوير القلب بالموجات فوق الصوتية", "Member, American Society of Echocardiography"),
+  member("1995", "زميل وعضو الجمعية الأمريكية لتصوير القلب بالموجات فوق الصوتية", "Fellow and Member, American Society of Echocardiography"),
   member("1995", "عضو الجمعية الأمريكية لقلب الأطفال", "Member, American Society of Pediatric Cardiology"),
   member("1996", "عضو الجمعية الأمريكية لطب الأطفال", "Member, American Pediatric Society"),
   member("1997", "عضو الجمعية الأوروبية لأمراض القلب", "Member, European Society of Cardiology"),

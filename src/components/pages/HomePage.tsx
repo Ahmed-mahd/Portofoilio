@@ -10,7 +10,7 @@ import { supervisedTheses } from "@/content/theses";
 import type { Lang } from "@/content/types";
 import { BookButton, Section } from "../ui";
 
-const explorePages = ["career", "research", "teaching", "awards", "community"] as const;
+const explorePages = ["career", "international", "research", "teaching", "awards", "community"] as const;
 
 export function HomePage({ lang }: { lang: Lang }) {
   const figures = [
