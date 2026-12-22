@@ -4,10 +4,9 @@ import { PAGE_KEYS, pathFor, type PageKey } from "@/content/routes";
 import { consultationText, navLabels } from "@/content/site";
 import type { Lang } from "@/content/types";
 
-// Vercel provides the production domain at build time; locally the site runs on localhost.
-export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+// The public address, used for link previews, the sitemap and canonical links.
+// Change it when the site moves to its own domain (or set NEXT_PUBLIC_SITE_URL).
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portofoilio-nine.vercel.app";
 
 export const allPaths = PAGE_KEYS.flatMap((page) => [pathFor(page, "ar"), pathFor(page, "en")]);
 

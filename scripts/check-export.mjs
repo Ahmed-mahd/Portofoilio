@@ -135,3 +135,13 @@ test("the old credential name and the old photo are gone", () => {
     }
   }
 });
+
+test("the sitemap, canonical links and link preview use the public address", () => {
+  const base = "https://portofoilio-nine.vercel.app";
+  const sitemap = readFileSync("out/sitemap.xml", "utf8");
+  assert.ok(sitemap.includes(`<loc>${base}</loc>`) && sitemap.includes(`<loc>${base}/en/career</loc>`));
+  assert.doesNotMatch(sitemap, /localhost|dr\.sahar-sheta/);
+  const html = read(fileFor("home", "ar"));
+  assert.ok(html.includes(`content="${base}/sahar-sheta.jpg"`), "link preview image address");
+  assert.ok(html.includes(`rel="canonical" href="${base}"`), "canonical address");
+});
